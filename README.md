@@ -28,6 +28,8 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ![Comparativa de Bobitch: arranque, memoria y rendimiento gráfico](docs/bobitch-benchmark.png)
 
+![Comparativa IPTV: arranque, memoria y GPU](docs/iptv-benchmark.png)
+
 | Aplicación | Pruebas | Arranque (ms) | RAM PSS (MiB) | Jank | Fotograma P95 (ms) | GPU P95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | BobiTube | 5 | 332 | 96 | 1.44 % | 12.80 | 11.60 |
@@ -37,8 +39,10 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 | YouTube oficial 21.47.483 | 2 | 866 | 356 | 6.71 % | 19.50 | 16.00 |
 | Bobitch | 2 | 330 | 121 | 2.63 % | 12.00 | 14.00 |
 | Twitch 32.3.0 | 2 | 607 | 420 | 15.64 % | 27.00 | 13.50 |
+| Bobak IPTV (Pro) | 2 | 317 | 93 | 12.70 % | 19.00 | 11.50 |
+| Tiviate 0.8.4 | 2 | 329 | 110 | 5.86 % | 17.50 | 13.00 |
 
-**Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1.60 %, NewPipe 3,53 %. YouTube oficial: desplazamiento verificado visualmente, previsualizaciones y publicidad habituales. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
+**Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1.60 %, NewPipe 3,53 %. YouTube oficial: desplazamiento verificado visualmente, previsualizaciones y publicidad habituales. IPTV: catálogos de 39.751 y 39.339 entradas respectivamente, seis desplazamientos de 450 píxeles, sin reproducción; no son listas idénticas. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
 
 [Datos individuales y metodología (JSON)](docs/benchmark-2026-12-10.json).
 
