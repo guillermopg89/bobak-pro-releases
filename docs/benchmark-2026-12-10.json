@@ -1,7 +1,6 @@
 {
-  "device": "Xiaomi Mi 9 SE / Android 11",
   "date": "2026-12-10",
-  "note": "Development builds 1.0.15 preceding 1.0.16; app startup TotalTime, PSS after 6 swipes, gfxinfo janky frames. Distinct content/layout; small samples; not a controlled identical workload.",
+  "note": "Internal development builds 1.0.15 preceding 1.0.16; cold process launch TotalTime, PSS after six swipes, Android gfxinfo frame timings. Different content and layouts, small samples, not identical workloads.",
   "versions": {
     "Flow": "3.0.5",
     "LibreTube": "32.1",
@@ -13,37 +12,49 @@
       "n": 5,
       "launch_ms": 322.6,
       "pss_mib": 84.23359375,
-      "jank_pct": 4.862
+      "jank_pct": 4.862,
+      "frame_p95_ms": 16.2,
+      "gpu_p95_ms": 13.0
     },
     "Flow": {
       "n": 2,
       "launch_ms": 1465.0,
       "pss_mib": 207.00439453125,
-      "jank_pct": 6.005000000000001
+      "jank_pct": 6.005000000000001,
+      "frame_p95_ms": 17.0,
+      "gpu_p95_ms": 16.5
     },
     "LibreTube": {
       "n": 2,
       "launch_ms": 808.5,
       "pss_mib": 147.88427734375,
-      "jank_pct": 8.835
+      "jank_pct": 8.835,
+      "frame_p95_ms": 19.5,
+      "gpu_p95_ms": 13.0
     },
     "NewPipe": {
       "n": 2,
       "launch_ms": 769.0,
       "pss_mib": 158.66552734375,
-      "jank_pct": 3.165
+      "jank_pct": 3.165,
+      "frame_p95_ms": 14.5,
+      "gpu_p95_ms": 13.0
     },
     "Bobitch": {
       "n": 2,
       "launch_ms": 331.5,
       "pss_mib": 124.62158203125,
-      "jank_pct": 4.98
+      "jank_pct": 4.98,
+      "frame_p95_ms": 14.5,
+      "gpu_p95_ms": 14.0
     },
     "Twitch": {
       "n": 2,
       "launch_ms": 694.5,
       "pss_mib": 450.1875,
-      "jank_pct": 11.31
+      "jank_pct": 11.31,
+      "frame_p95_ms": 24.0,
+      "gpu_p95_ms": 13.5
     }
   },
   "trials": [
@@ -257,5 +268,6 @@
       "new_labels": 8,
       "valid": true
     }
-  ]
+  ],
+  "android_version": "11"
 }
