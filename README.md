@@ -30,14 +30,15 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 | Aplicación | Pruebas | Arranque (ms) | RAM PSS (MiB) | Jank | Fotograma P95 (ms) | GPU P95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BobiTube | 3 | 348 | 96 | 1.42 % | 13.00 | 10.67 |
+| BobiTube | 5 | 332 | 96 | 1.44 % | 12.80 | 11.60 |
 | Flow 3.0.5 | 2 | 1400 | 214 | 7.08 % | 18.50 | 17.50 |
 | LibreTube 32.1 | 2 | 831 | 144 | 7.19 % | 19.00 | 15.00 |
 | NewPipe 0.29.3 | 3 | 624 | 160 | 7.51 % | 16.33 | 13.67 |
+| YouTube oficial 21.47.483 | 2 | 866 | 356 | 6.71 % | 19.50 | 16.00 |
 | Bobitch | 2 | 330 | 121 | 2.63 % | 12.00 | 14.00 |
 | Twitch 32.3.0 | 2 | 607 | 420 | 15.64 % | 27.00 | 13.50 |
 
-**Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1,60 %, NewPipe 3,53 %. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
+**Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1.60 %, NewPipe 3,53 %. YouTube oficial: desplazamiento verificado visualmente, previsualizaciones y publicidad habituales. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
 
 [Datos individuales y metodología (JSON)](docs/benchmark-2026-12-10.json).
 

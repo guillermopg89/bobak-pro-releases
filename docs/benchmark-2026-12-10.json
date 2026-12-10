@@ -9,20 +9,21 @@
     "Flow": "3.0.5",
     "LibreTube": "32.1",
     "NewPipe": "0.29.3",
-    "Twitch": "32.3.0"
+    "Twitch": "32.3.0",
+    "YouTube": "21.47.483"
   },
-  "method": "Cold process launch TotalTime, six 300ms vertical swipes on populated feeds, PSS and Android gfxinfo. Disk cache retained. Order varied. All valid trials included. Different content and layouts, small samples. P95 values are means of per-trial percentiles, not pooled percentiles.",
+  "method": "Cold process launch TotalTime, six 300ms vertical swipes on populated feeds, PSS and Android gfxinfo. Disk cache retained. Order varied. All valid trials included. Different content and layouts, small samples. P95 values are means of per-trial percentiles, not pooled percentiles. YouTube official home feed movement verified with screenshots, not accessibility labels; usual autoplay and ads active. Two additional BobiTube trials included.",
   "means": {
     "BobiTube": {
-      "n": 3,
-      "launch_ms": 347.6666666666667,
-      "pss_mib": 96.08040364583333,
-      "jank_pct": 1.4233333333333333,
-      "frame_p95_ms": 13.0,
-      "gpu_p95_ms": 10.666666666666666,
+      "n": 5,
+      "launch_ms": 332.4,
+      "pss_mib": 96.3533203125,
+      "jank_pct": 1.438,
+      "frame_p95_ms": 12.8,
+      "gpu_p95_ms": 11.6,
       "jank_median": 1.6,
-      "jank_min": 1.0,
-      "jank_max": 1.67
+      "jank_min": 0.95,
+      "jank_max": 1.97
     },
     "Flow": {
       "n": 2,
@@ -78,6 +79,17 @@
       "jank_median": 15.645,
       "jank_min": 12.36,
       "jank_max": 18.93
+    },
+    "YouTube": {
+      "n": 2,
+      "launch_ms": 866.5,
+      "pss_mib": 356.22021484375,
+      "jank_pct": 6.715,
+      "frame_p95_ms": 19.5,
+      "gpu_p95_ms": 16.0,
+      "jank_median": 6.715,
+      "jank_min": 6.38,
+      "jank_max": 7.05
     }
   },
   "trials": [
@@ -276,6 +288,64 @@
       "pss_kib": "114333",
       "new_labels": 4,
       "valid": true
+    },
+    {
+      "app": "BobiTube",
+      "trial": 1,
+      "launcher_ms": "305",
+      "verified_feed_observed_ms": 5750,
+      "frames": "315",
+      "jank_pct": "0.95",
+      "p95_ms": "13",
+      "deadline_missed": "3",
+      "gpu_p95_ms": "13",
+      "pss_kib": "101687",
+      "new_labels": 11,
+      "valid": true,
+      "round": "official-youtube"
+    },
+    {
+      "app": "BobiTube",
+      "trial": 2,
+      "launcher_ms": "314",
+      "verified_feed_observed_ms": 4610,
+      "frames": "305",
+      "jank_pct": "1.97",
+      "p95_ms": "12",
+      "deadline_missed": "5",
+      "gpu_p95_ms": "13",
+      "pss_kib": "96483",
+      "new_labels": 11,
+      "valid": true,
+      "round": "official-youtube"
+    },
+    {
+      "app": "YouTube",
+      "trial": 1,
+      "launcher_ms": "858",
+      "frames": "383",
+      "jank_pct": "7.05",
+      "p95_ms": "19",
+      "gpu_p95_ms": "16",
+      "pss_kib": "392443",
+      "deadline_missed": "13",
+      "valid": true,
+      "verification": "visual review of populated home feed and changed cards after three swipes",
+      "round": "official-youtube"
+    },
+    {
+      "app": "YouTube",
+      "trial": 2,
+      "launcher_ms": "875",
+      "frames": "345",
+      "jank_pct": "6.38",
+      "p95_ms": "20",
+      "gpu_p95_ms": "16",
+      "pss_kib": "337096",
+      "deadline_missed": "11",
+      "valid": true,
+      "verification": "visual review of populated home feed and changed cards after three swipes",
+      "round": "official-youtube"
     }
   ]
 }
