@@ -41,6 +41,22 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 [Datos individuales y metodología (JSON)](docs/benchmark-2026-12-10.json).
 
+### Nuevas pruebas de fluidez frente a NewPipe (desarrollo)
+
+![Comparativa de fluidez de BobiTube en desarrollo frente a NewPipe](docs/benchmark-newpipe-qa.png)
+
+Android 11, 10 de diciembre de 2026. **Compilación experimental de BobiTube 1.0.17; estas mejoras aún no están incluidas en la APK pública.** Se realizaron cuatro pruebas adicionales de BobiTube y cuatro comparaciones por aplicación, alternando el orden de arranque. Las ocho pasadas de BobiTube quedaron por debajo del 2 % de jank.
+
+| Indicador | BobiTube (desarrollo) | NewPipe 0.29.3 |
+| --- | ---: | ---: |
+| Arranque medio | 354 ms | 619 ms |
+| RAM PSS media | 94 MiB | 156 MiB |
+| Retrasos gráficos | 1,64 % | 3,59 % |
+| Fotograma P95 | 12,5 ms | 15 ms |
+| GPU P95 | 12,75 ms | 13 ms |
+
+Medias de las cuatro pruebas alternadas de cada aplicación; los P95 son medias de los percentiles informados por Android en cada pasada, no percentiles agrupados. Se conservó la caché de disco y se reinició el proceso. Seis desplazamientos por pasada. Los catálogos y diseños difieren. [Datos completos, incluidas las pasadas previas menos favorables y las ocho pruebas de BobiTube](docs/benchmark-newpipe-qa.json).
+
 ## Capturas
 
 <p align="center">
