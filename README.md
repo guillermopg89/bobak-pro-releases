@@ -24,9 +24,9 @@ La reproducción a 1080p, 1440p y 2160p se ha observado en el Xiaomi 12 durante 
 
 ![Comparativas de arranque, memoria y fluidez en Mi 9 SE](docs/benchmark-2026-12-10.svg)
 
-**Resultados de pruebas propias**, realizadas el 10 de diciembre de 2026 en un Xiaomi Mi 9 SE (Android 11). Las gr?ficas destacan las ventajas medidas: arranque y memoria de BobiTube frente a Flow, LibreTube y NewPipe, y arranque, memoria y fluidez de Bobitch frente a Twitch oficial.
+**Resultados de pruebas propias**, realizadas el 10 de diciembre de 2026 en un Xiaomi Mi 9 SE (Android 11). Las gráficas destacan las ventajas medidas: arranque y memoria de BobiTube frente a Flow, LibreTube y NewPipe, y arranque, memoria y fluidez de Bobitch frente a Twitch oficial.
 
-| Aplicaci?n | Pruebas | Arranque medio (ms) | PSS medio (MiB) | Jank medio |
+| Aplicación | Pruebas | Arranque medio (ms) | PSS medio (MiB) | Jank medio |
 | --- | ---: | ---: | ---: | ---: |
 | **BobiTube** | 5 | **323** | **84** | 4,86 % |
 | Flow 3.0.5 | 2 | 1465 | 207 | 6,01 % |
@@ -35,9 +35,9 @@ La reproducción a 1080p, 1440p y 2160p se ha observado en el Xiaomi 12 durante 
 | **Bobitch** | 2 | **332** | **125** | **4,98 %** |
 | Twitch 32.3.0 | 2 | 695 | 450 | 11,31 % |
 
-Metodolog?a: inicio en fr?o del proceso (`am start -W`, TotalTime de la actividad inicial, no tiempo hasta reproducir), cat?logo visible, seis desplazamientos, memoria PSS de `dumpsys meminfo` y fotogramas con retraso de `dumpsys gfxinfo`. Se exigi? desplazamiento efectivo del contenido. BobiTube/Bobitch se probaron en compilaciones de desarrollo 1.0.15 anteriores a esta publicaci?n. Los cat?logos, dise?os, cuentas y contenidos de las aplicaciones no son id?nticos; las muestras son peque?as y la red, cach? y temperatura pueden influir. NewPipe obtuvo menos jank que BobiTube. No es una clasificaci?n de todo el mercado ni una auditor?a independiente.
+Metodología: inicio en frío del proceso (`am start -W`, TotalTime de la actividad inicial, no tiempo hasta reproducir), catálogo visible, seis desplazamientos, memoria PSS de `dumpsys meminfo` y fotogramas con retraso de `dumpsys gfxinfo`. Se exigió desplazamiento efectivo del contenido. BobiTube/Bobitch se probaron en compilaciones de desarrollo 1.0.15 anteriores a esta publicación. Los catálogos, diseños, cuentas y contenidos de las aplicaciones no son idénticos; las muestras son pequeñas y la red, caché y temperatura pueden influir. NewPipe obtuvo menos jank que BobiTube. No es una clasificación de todo el mercado ni una auditoría independiente.
 
-[Datos individuales y metodolog?a de la comparaci?n (JSON)](docs/benchmark-2026-12-10.json). No se incluyen credenciales, listas ni registros de usuarios.
+[Datos individuales y metodología de la comparación (JSON)](docs/benchmark-2026-12-10.json). No se incluyen credenciales, listas ni registros de usuarios.
 
 ## Capturas
 
