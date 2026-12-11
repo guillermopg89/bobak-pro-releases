@@ -8,9 +8,9 @@
 
 [Descargar la última versión](https://github.com/guillermopg89/bobak-pro-releases/releases/latest) · [Privacidad](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) · [English](#english)
 
-## Bobak Pro 1.0.19
+## Bobak Pro 1.0.20
 
-Novedades: continuidad de BobiTube al volver de la ventana flotante, ajustes de arranque en Android TV y previsualizaciones HD de Bobitch con reutilización del reproductor al entrar en un directo.
+Novedades: cambios de canal IPTV compatibles más rápidos en móviles mediante reutilización del reproductor. Se mantienen las mejoras de fluidez, previsualización HD y continuidad de Bobitch y BobiTube.
 
 - IPTV: listas M3U/M3U8, Xtream, canales, cine, series, favoritos y búsqueda.
 - Bobitch: exploración de directos y conexión opcional con Twitch.
@@ -65,13 +65,13 @@ Capturas de pruebas anteriores a la 1.0, del 7 de diciembre de 2026. Solo se mue
 
 Requisito mínimo: Android 8.0 (API 26). En Android TV, la arquitectura del sistema puede ser de 32 bits aunque el procesador sea de 64 bits.
 
-| APK 1.0.19 | Dispositivo |
+| APK 1.0.20 | Dispositivo |
 | --- | --- |
-| [arm64-v8a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/Bobak-Pro-1.0.19-arm64-v8a.apk) | La mayoría de móviles Android actuales; Android TV de 64 bits. |
-| [armeabi-v7a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/Bobak-Pro-1.0.19-armeabi-v7a.apk) | Android de 32 bits; muchas televisiones y TV Box. |
-| [x86_64](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/Bobak-Pro-1.0.19-x86_64.apk) | Emuladores o dispositivos Android x86 de 64 bits. |
-| [x86](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/Bobak-Pro-1.0.19-x86.apk) | Emuladores o dispositivos Android x86 de 32 bits. |
-| [universal](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/Bobak-Pro-1.0.19-universal.apk) | Si no conoces la arquitectura. Mayor tamaño de descarga. |
+| [arm64-v8a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-arm64-v8a.apk) | La mayoría de móviles Android actuales; Android TV de 64 bits. |
+| [armeabi-v7a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-armeabi-v7a.apk) | Android de 32 bits; muchas televisiones y TV Box. |
+| [x86_64](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-x86_64.apk) | Emuladores o dispositivos Android x86 de 64 bits. |
+| [x86](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-x86.apk) | Emuladores o dispositivos Android x86 de 32 bits. |
+| [universal](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-universal.apk) | Si no conoces la arquitectura. Mayor tamaño de descarga. |
 
 Si tienes ADB, puedes consultar las arquitecturas compatibles:
 
@@ -88,31 +88,31 @@ Bobak Pro (`com.iptv.salon`) y Bobak IPTV (`com.iptv.salon.iptv`) son aplicacion
 
 ## Verificar la descarga y la firma
 
-Identificador de Bobak Pro: `com.iptv.salon`. Versión 1.0.19: código interno 304.
+Identificador de Bobak Pro: `com.iptv.salon`. Versión 1.0.20: código interno 305.
 
-Huella SHA-256 del certificado de firma de los APK de **Bobak Pro 1.0.19**:
+Huella SHA-256 del certificado de firma de los APK de **Bobak Pro 1.0.20**:
 
 ```text
 C8:41:5B:C1:D9:39:DF:BC:F5:E2:02:2C:48:74:49:5A:
 09:DE:A1:1D:CC:97:23:2B:28:15:45:BE:15:91:02:F9
 ```
 
-Esta huella corresponde al certificado utilizado en los APK de este repositorio, no al de Google Play. La versión 1.0.19 conserva el certificado de desarrollo utilizado en las versiones anteriores para permitir actualizaciones sin desinstalar. No implica una auditoría de seguridad ni una certificación de terceros.
+Esta huella corresponde al certificado utilizado en los APK de este repositorio, no al de Google Play. La versión 1.0.20 conserva el certificado de desarrollo utilizado en las versiones anteriores para permitir actualizaciones sin desinstalar. No implica una auditoría de seguridad ni una certificación de terceros.
 
 Con Android SDK Build Tools:
 
 ```sh
-apksigner verify --print-certs Bobak-Pro-1.0.19-arm64-v8a.apk
+apksigner verify --print-certs Bobak-Pro-1.0.20-arm64-v8a.apk
 ```
 
-Compara el SHA-256 del archivo con el publicado en [update.json de la 1.0.19](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.19/update.json).
+Compara el SHA-256 del archivo con el publicado en [update.json de la 1.0.20](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/update.json).
 
 ```powershell
-Get-FileHash .\Bobak-Pro-1.0.19-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\Bobak-Pro-1.0.20-arm64-v8a.apk -Algorithm SHA256
 ```
 
 ```sh
-sha256sum Bobak-Pro-1.0.19-arm64-v8a.apk
+sha256sum Bobak-Pro-1.0.20-arm64-v8a.apk
 ```
 
 El actualizador de Pro comprueba el tamaño y hash del APK, el identificador de paquete, la versión y la firma antes de instalar. Descarga únicamente desde el repositorio oficial.
@@ -143,7 +143,7 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 
 ## English
 
-**Bobak Pro** is an independent Android and Android TV media player with IPTV, Bobitch and BobiTube. Version 1.0.19 improves Bobitch HD previews and player handoff, BobiTube picture-in-picture continuity and Android TV startup tuning. Native HD/UHD playback remains dependent on the media source and device. No playlists, media files or subscriptions are included. Use only content you are authorised to access.
+**Bobak Pro** is an independent Android and Android TV media player with IPTV, Bobitch and BobiTube. Version 1.0.20 improves compatible live IPTV channel changes on phones through player reuse and retains previous Bobitch and BobiTube performance and continuity improvements. Native HD/UHD playback remains dependent on the media source and device. No playlists, media files or subscriptions are included. Use only content you are authorised to access.
 
 - Minimum Android version: 8.0 (API 26).
 - Choose **arm64-v8a** for most recent phones and 64-bit Android TV devices, **armeabi-v7a** for 32-bit Android, or **x86/x86_64** for compatible emulators. If unsure, choose the **universal** APK.
@@ -152,6 +152,6 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 - Google and Twitch account connections are optional. IPTV lists and credentials, settings, favourites and playback progress are stored on the device; requests go to the selected providers. Voice recognition, local sharing and SponsorBlock are optional features. See the [privacy policy](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) for details.
 - Bobak IPTV is a separate Google Play edition. Bobak Pro is not affiliated with Google, YouTube or Twitch.
 
-Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame jank on Android 11. Small, internal samples from development builds; workloads differ, and NewPipe had lower jank than BobiTube.
+Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame jank on Android 11. Small internal samples; workloads differ. The December 11 Bobitch results use public builds, not debug builds; Frosty's graphical counters are not comparable.
 
 This repository contains release artifacts, not Bobak's full source code. Third-party sources and notices are provided with the releases.
