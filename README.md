@@ -24,11 +24,11 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ## Rendimiento frente a otras aplicaciones
 
-**Pruebas propias en Android 11**, realizadas el 10 de diciembre de 2026 con Bobak Pro 1.0.18. Menor es mejor.
+**Pruebas propias en Xiaomi Mi 9 SE (Android 11)**. BobiTube e IPTV: 10 de diciembre de 2026, Bobak Pro 1.0.18. Bobitch: 11 de diciembre de 2026, Bobak Pro público 1.0.19. Menor es mejor.
 
 ![Comparativa de BobiTube: arranque, memoria y rendimiento gráfico](docs/bobitube-benchmark.png)
 
-![Comparativa de Bobitch: arranque, memoria y rendimiento gráfico](docs/bobitch-benchmark.png)
+![Comparativa de Bobitch frente a Xtra, Twitch y Frosty: arranque, memoria y fotogramas tardíos](docs/bobitch-benchmark-2026-12-11.svg)
 
 ![Comparativa IPTV: arranque, memoria y GPU](docs/iptv-benchmark.png)
 
@@ -39,14 +39,18 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 | LibreTube 32.1 | 2 | 831 | 144 | 7.19 % | 19.00 | 15.00 |
 | NewPipe 0.29.3 | 3 | 624 | 160 | 7.51 % | 16.33 | 13.67 |
 | YouTube oficial 21.47.483 | 2 | 866 | 356 | 6.71 % | 19.50 | 16.00 |
-| Bobitch | 2 | 330 | 121 | 2.63 % | 12.00 | 14.00 |
-| Twitch 32.3.0 | 2 | 607 | 420 | 15.64 % | 27.00 | 13.50 |
+| Bobitch 1.0.19 | 5 | 333 | 90.8 | 2.60 % | 14.00 | 14.60 |
+| Xtra 2.61.1 | 5* | 477 | 129.2 | 3.82 % | 16.00 | 16.67 |
+| Twitch 32.3.0 | 5 | 619 | 466.1 | 12.53 % | 24.00 | 14.60 |
+| Frosty 5.2.0 | 5** | 1124 | 258.0 | — | — | — |
 | Bobak IPTV (Pro) | 2 | 317 | 93 | 12.70 % | 19.00 | 11.50 |
 | Tiviate 0.8.4 | 2 | 329 | 110 | 5.86 % | 17.50 | 13.00 |
 
 **Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1.60 %, NewPipe 3,53 %. YouTube oficial: desplazamiento verificado visualmente, previsualizaciones y publicidad habituales. IPTV: catálogos de 39.751 y 39.339 entradas respectivamente, seis desplazamientos de 450 píxeles, sin reproducción; no son listas idénticas. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
 
-[Datos individuales y metodología (JSON)](docs/benchmark-2026-12-10.json).
+**Bobitch (11/12):** cinco arranques por aplicación pública, alternando el orden, con la pantalla inicial en Bobitch; seis desplazamientos de 950 px/300 ms, caché de disco conservada. *Xtra: dos desplazamientos no cumplieron el criterio de cambio de etiquetas; se incluyen los cinco arranques y tres pasadas de desplazamiento/RAM. **Frosty: `gfxinfo` solo registró dos fotogramas por pasada en Flutter; no se comparan sus métricas gráficas. Arranque no equivale a catálogo completo ni a primer vídeo.
+
+[Datos individuales Bobitch (11/12)](docs/benchmark-bobitch-2026-12-11.json) · [Datos históricos BobiTube, Bobitch e IPTV (10/12)](docs/benchmark-2026-12-10.json).
 
 ## Capturas
 
