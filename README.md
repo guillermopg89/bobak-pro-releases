@@ -8,9 +8,9 @@
 
 [Descargar la última versión](https://github.com/guillermopg89/bobak-pro-releases/releases/latest) · [Privacidad](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) · [English](#english)
 
-## Bobak Pro 1.0.20
+## Bobak Pro 1.0.21
 
-Novedades: cambios de canal IPTV compatibles más rápidos en móviles mediante reutilización del reproductor. Se mantienen las mejoras de fluidez, previsualización HD y continuidad de Bobitch y BobiTube.
+Novedades: catálogo de Bobitch disponible desde caché reciente, actualización en segundo plano conservando la posición y mejor control de caducidad. BobiTube ofrece acceso explícito al reproductor oficial cuando no hay fuente nativa disponible y corrige el inicio alternativo. Se mantienen el motor estable y las mejoras de IPTV de la 1.0.20. Las seis combinaciones de multipantalla móvil han superado pruebas con fuentes locales; la comprobación final de multipantalla TV queda pendiente.
 
 - IPTV: listas M3U/M3U8, Xtream, canales, cine, series, favoritos y búsqueda.
 - Bobitch: exploración de directos y conexión opcional con Twitch.
@@ -24,11 +24,31 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ## Rendimiento frente a otras aplicaciones
 
-**Pruebas propias en Xiaomi Mi 9 SE (Android 11)**. BobiTube e IPTV: 10 de diciembre de 2026, Bobak Pro 1.0.18. Bobitch: 11 de diciembre de 2026, Bobak Pro público 1.0.19. Menor es mejor.
+**Pruebas propias en Xiaomi Mi 9 SE (Android 11)**. BobiTube e IPTV: 10 de diciembre de 2026, Bobak Pro 1.0.18. Bobitch: 11 de diciembre de 2026, Bobak Pro público 1.0.20. Menor es mejor. Las mediciones no se atribuyen a versiones posteriores sin una repetición equivalente.
 
 ![Comparativa de BobiTube: arranque, memoria y rendimiento gráfico](docs/bobitube-benchmark.png)
 
-![Comparativa de Bobitch frente a Xtra, Twitch y Frosty: arranque, memoria y fotogramas tardíos](docs/bobitch-benchmark-2026-12-11.svg)
+![Comparativa de Bobitch frente a Xtra, Frosty y Twitch: arranque, memoria e intervalos gráficos tardíos](docs/bobitch-benchmark-2026-12-11.svg)
+
+| Aplicación | Pruebas | Arranque (ms) | RAM PSS (MiB) | Intervalos tardíos | Presentación P95 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Bobitch 1.0.20** | 5 | **343** | **82.3** | **1.97 %** | **16.71** |
+| Xtra 2.61.1 | 5 | 486 | 113.5 | 3.21 % | 16.72 |
+| Frosty 5.2.0 | 5 | 1134 | 240.0 | 2.01 % | 16.75 |
+| Twitch 32.3.0 | 5 | 707 | 436.7 | 23.19 % | 36.65 |
+
+**Bobitch (11/12):** cinco pasadas válidas por aplicación pública, arranque en frío del proceso, caché de disco conservada, tres desplazamientos efectivos de 500 ms. SurfaceFlinger mide intervalos entre presentaciones reales de la superficie (también Flutter en Frosty); tardío = más de 1,5 periodos de refresco. No equivale al jank de gfxinfo, a FPS de reproducción ni al tiempo hasta el primer vídeo. Los catálogos y diseños difieren.
+
+**Mejora incorporada en 1.0.21:** comparación separada entre la 1.0.20 y una Release aislada previa al cambio de numeración, cinco pasadas por versión durante la renovación de catálogo y desplazamiento.
+
+| Métrica | 1.0.20 | Candidata 1.0.21 |
+| --- | ---: | ---: |
+| Catálogo disponible (ms) | 405.2 | **2.2** |
+| Jank (gfxinfo) | 14.68 % | **7.06 %** |
+| GPU P95 (ms) | 15.4 | **14.0** |
+| Fotograma P95 (ms) | **19** | 21 |
+
+La caché muestra el catálogo reciente mientras llega la actualización. No reduce el tiempo de respuesta de red ni demuestra una mejora general de reproducción. La muestra es pequeña y el P95 de fotograma aumenta.
 
 ![Comparativa IPTV: arranque, memoria y GPU](docs/iptv-benchmark.png)
 
@@ -39,18 +59,12 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 | LibreTube 32.1 | 2 | 831 | 144 | 7.19 % | 19.00 | 15.00 |
 | NewPipe 0.29.3 | 3 | 624 | 160 | 7.51 % | 16.33 | 13.67 |
 | YouTube oficial 21.47.483 | 2 | 866 | 356 | 6.71 % | 19.50 | 16.00 |
-| Bobitch 1.0.19 | 5 | 333 | 90.8 | 2.60 % | 14.00 | 14.60 |
-| Xtra 2.61.1 | 5* | 477 | 129.2 | 3.82 % | 16.00 | 16.67 |
-| Twitch 32.3.0 | 5 | 619 | 466.1 | 12.53 % | 24.00 | 14.60 |
-| Frosty 5.2.0 | 5** | 1124 | 258.0 | — | — | — |
 | Bobak IPTV (Pro) | 2 | 317 | 93 | 12.70 % | 19.00 | 11.50 |
 | Tiviate 0.8.4 | 2 | 329 | 110 | 5.86 % | 17.50 | 13.00 |
 
 **Metodología.** Arranque en frío del proceso (`am start -W`, TotalTime de la actividad inicial), caché de disco conservada, seis desplazamientos efectivos, memoria PSS y métricas de `dumpsys gfxinfo`. P95: percentil 95 del tiempo de fotograma o GPU; se muestran medias de los percentiles por pasada. Todas las pasadas válidas incluidas. NewPipe registró una pasada de 15,76 % de jank; medianas: BobiTube 1.60 %, NewPipe 3,53 %. YouTube oficial: desplazamiento verificado visualmente, previsualizaciones y publicidad habituales. IPTV: catálogos de 39.751 y 39.339 entradas respectivamente, seis desplazamientos de 450 píxeles, sin reproducción; no son listas idénticas. Los catálogos y diseños difieren y las muestras son pequeñas; no es una clasificación general ni una auditoría independiente.
 
-**Bobitch (11/12):** cinco arranques por aplicación pública, alternando el orden, con la pantalla inicial en Bobitch; seis desplazamientos de 950 px/300 ms, caché de disco conservada. *Xtra: dos desplazamientos no cumplieron el criterio de cambio de etiquetas; se incluyen los cinco arranques y tres pasadas de desplazamiento/RAM. **Frosty: `gfxinfo` solo registró dos fotogramas por pasada en Flutter; no se comparan sus métricas gráficas. Arranque no equivale a catálogo completo ni a primer vídeo.
-
-[Datos individuales Bobitch (11/12)](docs/benchmark-bobitch-2026-12-11.json) · [Datos históricos BobiTube, Bobitch e IPTV (10/12)](docs/benchmark-2026-12-10.json).
+[Resultados individuales de Bobitch y caché (11/12)](docs/benchmark-bobitch-2026-12-11-repeat.json) · [Mediciones anteriores Bobitch 1.0.19](docs/benchmark-bobitch-2026-12-11.json) · [Datos históricos BobiTube e IPTV (10/12)](docs/benchmark-2026-12-10.json).
 
 ## Capturas
 
@@ -65,13 +79,13 @@ Capturas de pruebas anteriores a la 1.0, del 7 de diciembre de 2026. Solo se mue
 
 Requisito mínimo: Android 8.0 (API 26). En Android TV, la arquitectura del sistema puede ser de 32 bits aunque el procesador sea de 64 bits.
 
-| APK 1.0.20 | Dispositivo |
+| APK 1.0.21 | Dispositivo |
 | --- | --- |
-| [arm64-v8a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-arm64-v8a.apk) | La mayoría de móviles Android actuales; Android TV de 64 bits. |
-| [armeabi-v7a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-armeabi-v7a.apk) | Android de 32 bits; muchas televisiones y TV Box. |
-| [x86_64](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-x86_64.apk) | Emuladores o dispositivos Android x86 de 64 bits. |
-| [x86](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-x86.apk) | Emuladores o dispositivos Android x86 de 32 bits. |
-| [universal](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/Bobak-Pro-1.0.20-universal.apk) | Si no conoces la arquitectura. Mayor tamaño de descarga. |
+| [arm64-v8a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/Bobak-Pro-1.0.21-arm64-v8a.apk) | La mayoría de móviles Android actuales; Android TV de 64 bits. |
+| [armeabi-v7a](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/Bobak-Pro-1.0.21-armeabi-v7a.apk) | Android de 32 bits; muchas televisiones y TV Box. |
+| [x86_64](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/Bobak-Pro-1.0.21-x86_64.apk) | Emuladores o dispositivos Android x86 de 64 bits. |
+| [x86](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/Bobak-Pro-1.0.21-x86.apk) | Emuladores o dispositivos Android x86 de 32 bits. |
+| [universal](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/Bobak-Pro-1.0.21-universal.apk) | Si no conoces la arquitectura. Mayor tamaño de descarga. |
 
 Si tienes ADB, puedes consultar las arquitecturas compatibles:
 
@@ -88,31 +102,31 @@ Bobak Pro (`com.iptv.salon`) y Bobak IPTV (`com.iptv.salon.iptv`) son aplicacion
 
 ## Verificar la descarga y la firma
 
-Identificador de Bobak Pro: `com.iptv.salon`. Versión 1.0.20: código interno 305.
+Identificador de Bobak Pro: `com.iptv.salon`. Versión 1.0.21: código interno 306.
 
-Huella SHA-256 del certificado de firma de los APK de **Bobak Pro 1.0.20**:
+Huella SHA-256 del certificado de firma de los APK de **Bobak Pro 1.0.21**:
 
 ```text
 C8:41:5B:C1:D9:39:DF:BC:F5:E2:02:2C:48:74:49:5A:
 09:DE:A1:1D:CC:97:23:2B:28:15:45:BE:15:91:02:F9
 ```
 
-Esta huella corresponde al certificado utilizado en los APK de este repositorio, no al de Google Play. La versión 1.0.20 conserva el certificado de desarrollo utilizado en las versiones anteriores para permitir actualizaciones sin desinstalar. No implica una auditoría de seguridad ni una certificación de terceros.
+Esta huella corresponde al certificado utilizado en los APK de este repositorio, no al de Google Play. La versión 1.0.21 conserva el certificado de desarrollo utilizado en las versiones anteriores para permitir actualizaciones sin desinstalar. No implica una auditoría de seguridad ni una certificación de terceros.
 
 Con Android SDK Build Tools:
 
 ```sh
-apksigner verify --print-certs Bobak-Pro-1.0.20-arm64-v8a.apk
+apksigner verify --print-certs Bobak-Pro-1.0.21-arm64-v8a.apk
 ```
 
-Compara el SHA-256 del archivo con el publicado en [update.json de la 1.0.20](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.20/update.json).
+Compara el SHA-256 del archivo con el publicado en [update.json de la 1.0.21](https://github.com/guillermopg89/bobak-pro-releases/releases/download/v1.0.21/update.json).
 
 ```powershell
-Get-FileHash .\Bobak-Pro-1.0.20-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\Bobak-Pro-1.0.21-arm64-v8a.apk -Algorithm SHA256
 ```
 
 ```sh
-sha256sum Bobak-Pro-1.0.20-arm64-v8a.apk
+sha256sum Bobak-Pro-1.0.21-arm64-v8a.apk
 ```
 
 El actualizador de Pro comprueba el tamaño y hash del APK, el identificador de paquete, la versión y la firma antes de instalar. Descarga únicamente desde el repositorio oficial.
@@ -143,7 +157,7 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 
 ## English
 
-**Bobak Pro** is an independent Android and Android TV media player with IPTV, Bobitch and BobiTube. Version 1.0.20 improves compatible live IPTV channel changes on phones through player reuse and retains previous Bobitch and BobiTube performance and continuity improvements. Native HD/UHD playback remains dependent on the media source and device. No playlists, media files or subscriptions are included. Use only content you are authorised to access.
+**Bobak Pro** is an independent Android and Android TV media player with IPTV, Bobitch and BobiTube. Version 1.0.21 adds faster cached Bobitch catalog refresh and position preservation, and an explicit official-player fallback for BobiTube when a native source is unavailable. The stable playback engine is retained. Mobile multi-view passed local-fixture tests; final TV multi-view retest remains pending. Native HD/UHD playback remains dependent on the media source and device. No playlists, media files or subscriptions are included. Use only content you are authorised to access.
 
 - Minimum Android version: 8.0 (API 26).
 - Choose **arm64-v8a** for most recent phones and 64-bit Android TV devices, **armeabi-v7a** for 32-bit Android, or **x86/x86_64** for compatible emulators. If unsure, choose the **universal** APK.
@@ -152,6 +166,6 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 - Google and Twitch account connections are optional. IPTV lists and credentials, settings, favourites and playback progress are stored on the device; requests go to the selected providers. Voice recognition, local sharing and SponsorBlock are optional features. See the [privacy policy](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) for details.
 - Bobak IPTV is a separate Google Play edition. Bobak Pro is not affiliated with Google, YouTube or Twitch.
 
-Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame jank on Android 11. Small internal samples; workloads differ. The December 11 Bobitch results use public builds, not debug builds; Frosty's graphical counters are not comparable.
+Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame jank on Android 11. Small internal samples; workloads differ. The December 11 public Bobitch 1.0.20 comparison uses SurfaceFlinger presentation intervals, including Frosty's Flutter surface; the separate 1.0.21 candidate cache comparison uses gfxinfo. Neither is a measurement of video playback FPS.
 
 This repository contains release artifacts, not Bobak's full source code. Third-party sources and notices are provided with the releases.
