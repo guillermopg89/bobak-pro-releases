@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "device": "Xiaomi Mi 9 SE, Android 11",
+  "device": "Android 11",
   "method": "20 valid public builds: five alternating process-cold starts per app, retained disk cache, three 500ms effective gestures, SurfaceFlinger actual-present timestamps; late interval >1.5 refresh periods. PSS after gestures. Feed layouts differ. Not video FPS or gfxinfo jank.",
   "columns": [
     "launch_ms",
