@@ -24,7 +24,7 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ## Rendimiento frente a otras aplicaciones
 
-**Pruebas propias en Xiaomi Mi 9 SE (Android 11).** Últimas comparativas: 12 de diciembre de 2026 (Bobak Pro 1.0.20). Bobitch: 11 de diciembre de 2026 (1.0.20). Menor es mejor. Estas cifras corresponden a las versiones indicadas, no a una medición integral de la 1.0.22.
+**Pruebas propias en un mismo dispositivo Android 11.** Últimas comparativas: 12 de diciembre de 2026 (Bobak Pro 1.0.20). Bobitch: 11 de diciembre de 2026 (1.0.20). Menor es mejor. Estas cifras corresponden a las versiones indicadas, no a una medición integral de la 1.0.22.
 
 ![BobiTube frente a Flow y NewPipe: arranque, intervalos tardíos y memoria](docs/bobitube-benchmark-2026-12-12.svg)
 
@@ -83,10 +83,6 @@ Medianas de tres pasadas válidas con la misma lista pública de dos entradas y 
 **Optimizaciones de la 1.0.22:** clasificación de URLs: 96,07 % menos tiempo en una microprueba Android de 159.004 operaciones (2.318 a 91 ms; 41.515 casos equivalentes). En pruebas de PC: procesamiento M3U, 5,97 % menos tiempo; búsqueda Bobitch, 20,3 %; clasificación de recomendaciones BobiTube, 83,8 %. Son operaciones aisladas, no aceleraciones de toda la aplicación.
 
 **Comparativas históricas (10/12, 1.0.18):**
-
-![BobiTube e IPTV: comparativas históricas](docs/bobitube-benchmark.png)
-
-![IPTV: comparativa histórica](docs/iptv-benchmark.png)
 
 | Aplicación | Pruebas | Arranque (ms) | RAM PSS (MiB) | Jank | Fotograma P95 (ms) | GPU P95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
