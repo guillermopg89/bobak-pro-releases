@@ -24,7 +24,26 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ## Rendimiento frente a otras aplicaciones
 
-**Pruebas propias en un mismo dispositivo Android 11.** Últimas comparativas: 12 de diciembre de 2026 (Bobak Pro 1.0.20). Bobitch: 11 de diciembre de 2026 (1.0.20). Selección de métricas favorables a Bobak; no constituye una comparación exhaustiva. Menor es mejor. Estas cifras corresponden a las versiones indicadas, no a una medición integral de la 1.0.22.
+**Pruebas propias en un mismo dispositivo Android 11.** Última ronda: 13 de diciembre de 2026. Selección de métricas favorables a Bobak; no constituye una comparación exhaustiva. Menor es mejor. Las cifras corresponden exclusivamente a las versiones y compilaciones indicadas.
+
+![Comparativas seleccionadas de Bobitch y BobiTube del 13 de diciembre](docs/benchmark-2026-12-13.svg)
+
+| Bobitch y alternativas (13/12) | Pasadas | Arranque (ms) | RAM PSS (MiB) | Intervalos tardíos |
+| --- | ---: | ---: | ---: | ---: |
+| **Bobitch 1.0.26 (candidata optimizada)** | 2 | **331** | **82,4** | **1,65 %** |
+| Xtra 2.61.1 | 2 | 537 | 115,9 | 2,35 % |
+| Twitch 32.4.0 | 2 | 877 | 451,1 | 17,70 % |
+
+| BobiTube y alternativas (13/12) | Pasadas | Arranque (ms) | RAM PSS (MiB) | Intervalos tardíos |
+| --- | ---: | ---: | ---: | ---: |
+| **BobiTube 1.0.24** | 2 | **541** | **93,7** | **0,97 %** |
+| NewPipe 0.29.3 | 2 | 698 | 163,1 | 2,18 % |
+| Flow 3.0.5 | 2 | 718 | 210,6 | 1,56 % |
+| YouTube oficial 21.49.127 | 2 (solo arranque) | 946 | — | — |
+
+Arranque en frío del proceso, caché de disco conservada, tres desplazamientos de 500 ms y memoria PSS. Los intervalos tardíos se calculan con SurfaceFlinger (más de 1,5 periodos de refresco). La fila de YouTube oficial procede de una ronda separada del mismo día, sin medición válida de desplazamiento. Se excluyen ensayos no válidos y se muestran métricas favorables; las muestras son pequeñas, los catálogos y diseños difieren y estas mediciones no describen el tiempo de apertura de vídeos. La candidata de Bobitch 1.0.26 es una compilación aislada con optimización de distribución, no la APK pública definitiva.
+
+**Comparativas anteriores (11–12/12, 1.0.20):**
 
 ![BobiTube frente a Flow y NewPipe: arranque y memoria](docs/bobitube-benchmark-2026-12-12.svg)
 
@@ -185,6 +204,6 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 - Google and Twitch account connections are optional. IPTV lists and credentials, settings, favourites and playback progress are stored on the device; requests go to the selected providers. Voice recognition, local sharing and SponsorBlock are optional features. See the [privacy policy](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) for details.
 - Bobak IPTV is a separate Google Play edition. Bobak Pro is not affiliated with Google, YouTube or Twitch.
 
-Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame jank on Android 11. Selected metrics favourable to Bobak; not a comprehensive ranking. Small internal samples; workloads differ. The December 11 public Bobitch 1.0.20 comparison uses SurfaceFlinger presentation intervals, including Frosty's Flutter surface. These intervals are not video playback FPS.
+Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame presentation on Android 11. December 13 results cover an isolated optimised Bobitch 1.0.26 candidate and BobiTube 1.0.24; they do not represent a full benchmark of the public release. Selected metrics favourable to Bobak; not a comprehensive ranking. Small internal samples; workloads differ. The December 11 public Bobitch 1.0.20 comparison uses SurfaceFlinger presentation intervals, including Frosty's Flutter surface. These intervals are not video playback FPS.
 
 This repository contains release artifacts, not Bobak's full source code. Third-party sources and notices are provided with the releases.
