@@ -187,7 +187,7 @@ Puedes desvincular cuentas, eliminar listas, revocar emparejamientos y borrar lo
 
 ## Soporte y licencias
 
-Este repositorio distribuye los APK, las notas de versión y los manifiestos de actualización; no contiene el código fuente completo de Bobak. Las licencias y fuentes de terceros se incluyen en el archivo correspondiente de cada publicación.
+Este repositorio distribuye los APK, las notas de versión y los manifiestos de actualización. La [primera publicación de componentes propios bajo GPL-3.0-or-later](source/components-1.0.26/) corresponde a la versión 1.0.26; todavía no contiene el código fuente completo de la aplicación ni supone una nueva publicación de APK. Las licencias y fuentes de terceros se incluyen en el archivo correspondiente de cada publicación.
 
 No compartas contraseñas, tokens, URLs privadas de listas ni registros con credenciales cuando informes de una incidencia. Indica la versión, el dispositivo, la versión de Android y los pasos para reproducirla.
 
@@ -206,4 +206,4 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 
 Performance: see the [benchmark above](#rendimiento-frente-a-otras-aplicaciones) for launch time, PSS memory and frame presentation on Android 11. December 13 results cover an isolated optimised Bobitch 1.0.26 candidate and BobiTube 1.0.24; they do not represent a full benchmark of the public release. Selected metrics favourable to Bobak; not a comprehensive ranking. Small internal samples; workloads differ. The December 11 public Bobitch 1.0.20 comparison uses SurfaceFlinger presentation intervals, including Frosty's Flutter surface. These intervals are not video playback FPS.
 
-This repository contains release artifacts, not Bobak's full source code. Third-party sources and notices are provided with the releases.
+This repository contains release artifacts and an [initial GPL-3.0-or-later source component release](source/components-1.0.26/), not Bobak's full corresponding application source. Third-party sources and notices are provided with the releases.
