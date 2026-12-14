@@ -6,9 +6,15 @@
 
 **Reproductor multimedia para Android y Android TV.** IPTV, Bobitch y BobiTube en una sola aplicación.
 
-[Descargar la última versión](https://github.com/guillermopg89/bobak-pro-releases/releases/latest) · [Privacidad](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) · [English](#english)
+[Historial de versiones públicas](https://github.com/guillermopg89/bobak-pro-releases/releases) · [Privacidad](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) · [English](#english)
 
-## Bobak Pro 1.0.22
+## Bobak Pro 1.0.34 · canal privado
+
+Actualización del 14/12/2026: gestión de calidad en multipantalla corregida, tarjetas compactas y actualización del catálogo de Bobitch más ligeras, optimización de navegación y renderizado de mensajes del chat. Se mantienen los motores de reproducción y la configuración de calidad de la versión anterior. Los APK de esta versión se distribuyen exclusivamente por el canal privado de actualización autorizado; no se publican en GitHub. Las versiones públicas de este repositorio son históricas.
+
+Validación previa con una compilación aislada: cambios de calidad de multipantalla en móvil y TV, sin reinicio de los reproductores, sin eventos de buffering y sin imágenes negras en 272 muestras de móvil y 217 de TV. La reproducción de un directo público llegó a 1080p en las tres pruebas móviles y en una prueba TV; no constituye una comparación de velocidad frente a otras aplicaciones. La instalación y el arranque del APK definitivo en TV se han comprobado por separado.
+
+## Bobak Pro 1.0.22 · versión pública histórica
 
 Novedades: importación de listas M3U y clasificación de canales más eficientes. Bobitch reduce el trabajo repetido al buscar directos; BobiTube optimiza la preparación de recomendaciones y la recuperación de reproducción, con el reproductor nativo como primera opción. Se mantiene Media3 1.6.1 y no se distribuye el motor SABR experimental. Se conservan las mejoras de las versiones anteriores. Las seis combinaciones de multipantalla móvil superaron pruebas locales; la comprobación final de multipantalla TV sigue pendiente.
 
@@ -24,7 +30,18 @@ La reproducción a 1080p, 1440p y 2160p se ha verificado en Android y Android TV
 
 ## Rendimiento frente a otras aplicaciones
 
-**Pruebas propias en un mismo dispositivo Android 11.** Última ronda: 13 de diciembre de 2026. Selección de métricas favorables a Bobak; no constituye una comparación exhaustiva. Menor es mejor. Las cifras corresponden exclusivamente a las versiones y compilaciones indicadas.
+**Mediciones del 14/12/2026 (compilación aislada 1.0.33, anterior a 1.0.34):** selección de resultados favorables de una ronda de tres arranques en frío por aplicación, alternados, con caché conservada y pantalla principal de Bobitch. Medianas del evento `Displayed` de la actividad final y RAM PSS tras la apertura. No mide la carga de vídeo ni el rendimiento de la APK privada 1.0.34.
+
+| Aplicación | Arranque (ms) | RAM PSS (MiB) |
+| --- | ---: | ---: |
+| **Bobitch 1.0.33 (prueba aislada)** | **505** | **88,3** |
+| ThystTV 1.7.2 | 517 | 124,6 |
+| Frosty 5.2.0 | 1022 | 231,5 |
+| Twitch 32.4.0 | 1206 | 431,3 |
+
+En esa misma ronda, Bobitch consumió menos memoria que Xtra (127,1 MiB); otras aplicaciones fueron más rápidas o consumieron menos memoria. No es una clasificación exhaustiva. Las comparaciones de apertura de directos se omiten porque los métodos de medición no fueron equivalentes.
+
+**Pruebas propias en un mismo dispositivo Android 11.** Ronda anterior: 13 de diciembre de 2026. Selección de métricas favorables a Bobak; no constituye una comparación exhaustiva. Menor es mejor. Las cifras corresponden exclusivamente a las versiones y compilaciones indicadas.
 
 ![Comparativas seleccionadas de Bobitch y BobiTube del 13 de diciembre](docs/benchmark-2026-12-13.svg)
 
@@ -113,7 +130,7 @@ Medianas de tres pasadas válidas con la misma lista pública de dos entradas y 
 
 Capturas de pruebas anteriores a la 1.0, del 7 de diciembre de 2026. Solo se muestra contenido de demostración: *Big Buck Bunny* © 2008 Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [proyecto original](https://www.bigbuckbunny.org/). La interfaz puede variar con las actualizaciones.
 
-## Qué APK instalar
+## APK de la versión pública histórica
 
 Requisito mínimo: Android 8.0 (API 26). En Android TV, la arquitectura del sistema puede ser de 32 bits aunque el procesador sea de 64 bits.
 
@@ -134,7 +151,7 @@ adb shell getprop ro.product.cpu.abilist
 1. Descarga el APK apropiado desde [Releases](https://github.com/guillermopg89/bobak-pro-releases/releases).
 2. Ábrelo en el dispositivo y sigue el instalador de Android. Si es necesario, concede temporalmente permiso para instalar aplicaciones desde esa fuente.
 3. Para actualizar, instala sobre la versión anterior sin desinstalarla. Android exige que el paquete y la firma coincidan.
-4. Si ya tienes Bobak Pro, también puedes buscar actualizaciones desde Ajustes.
+4. Las versiones privadas recientes se actualizan desde Ajustes en dispositivos autorizados; los enlaces de esta sección corresponden a la versión pública histórica, no a la última privada.
 
 Bobak Pro (`com.iptv.salon`) y Bobak IPTV (`com.iptv.salon.iptv`) son aplicaciones distintas. [Bobak IPTV en Google Play](https://play.google.com/store/apps/details?id=com.iptv.salon.iptv) se distribuye por separado y su disponibilidad depende del canal de publicación.
 
@@ -179,7 +196,7 @@ El actualizador de Pro comprueba el tamaño y hash del APK, el identificador de 
 | Búsqueda por voz | Acceso al micrófono al utilizar esta función. El reconocimiento puede ser procesado por el servicio de Android. |
 | Emparejamiento | Si eliges compartir listas o emisiones, los datos necesarios se transmiten al dispositivo seleccionado en la red local. |
 | SponsorBlock | Si está activado, consulta identificadores públicos de vídeos para localizar segmentos. |
-| Actualizaciones | Consulta GitHub para comprobar y descargar nuevas versiones. |
+| Actualizaciones | Las versiones públicas históricas consultaban GitHub. Las versiones privadas recientes utilizan el canal autorizado por dispositivo. |
 
 Las autorizaciones de las cuentas se conservan en el dispositivo. Los proveedores externos procesan sus propias solicitudes, incluida información técnica de conexión. Si eliges una fuente HTTP, el tráfico puede no estar cifrado: utiliza HTTPS de confianza siempre que sea posible.
 
@@ -195,11 +212,13 @@ No compartas contraseñas, tokens, URLs privadas de listas ni registros con cred
 
 ## English
 
+**Private channel 1.0.34 (14 December 2026):** multi-view quality handling, lighter compact cards, catalogue updates, navigation and chat rendering. Private APKs are delivered through the authorised device update channel, not GitHub. The public 1.0.22 downloads below are historical. Isolated mobile and TV quality-transition tests passed; the signed TV APK installation and launch were verified separately. The December 14 benchmark above refers to an earlier isolated 1.0.33 build, not the private release.
+
 **Bobak Pro** is an independent Android and Android TV media player with IPTV, Bobitch and BobiTube. Version 1.0.22 optimizes IPTV playlist parsing and channel classification, Bobitch search and BobiTube recommendation ranking. Native playback remains the first choice; the stable Media3 1.6.1 engine is retained and experimental SABR is excluded. Mobile multi-view passed local-fixture tests; final TV multi-view retest remains pending. Native HD/UHD playback remains dependent on the media source and device. No playlists, media files or subscriptions are included. Use only content you are authorised to access.
 
 - Minimum Android version: 8.0 (API 26).
 - Choose **arm64-v8a** for most recent phones and 64-bit Android TV devices, **armeabi-v7a** for 32-bit Android, or **x86/x86_64** for compatible emulators. If unsure, choose the **universal** APK.
-- [Download releases](https://github.com/guillermopg89/bobak-pro-releases/releases/latest). Update over the existing installation to keep local data; check the package and signing certificate above.
+- [Historical public releases](https://github.com/guillermopg89/bobak-pro-releases/releases). Authorised private versions update within the app. Update over the existing installation to keep local data; check the package and signing certificate above.
 - Compare each APK's SHA-256 hash with its release's `update.json`.
 - Google and Twitch account connections are optional. IPTV lists and credentials, settings, favourites and playback progress are stored on the device; requests go to the selected providers. Voice recognition, local sharing and SponsorBlock are optional features. See the [privacy policy](https://bobak-iptv-privacy.guillermoportabales.workers.dev/) for details.
 - Bobak IPTV is a separate Google Play edition. Bobak Pro is not affiliated with Google, YouTube or Twitch.
